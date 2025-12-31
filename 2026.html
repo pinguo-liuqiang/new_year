@@ -1,0 +1,462 @@
+<!--
+ * @Author: komens
+ * @Date: 2025-12-31 10:52:15
+ * @LastEditTime: 2025-12-31 11:23:47
+ * @LastEditors: komens
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025-2026跨年晚会嘉宾阵容 | 辞旧迎新</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        body {
+            background-color: #fdf5f0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23e84a43' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            padding: 20px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 标题样式 */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(120deg, #e84a43, #ff9a3c);
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(232, 74, 67, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        /* 倒计时样式 */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .countdown-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .countdown-item {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .countdown-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .countdown-label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .countdown-over {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+            background-color: rgba(214, 51, 51, 0.8);
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+        /* 列表容器样式 */
+        .festival-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* 单个晚会卡片样式 */
+        .festival-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #e84a43;
+        }
+
+        .festival-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        /* 卡片内标题样式 */
+        .card-title {
+            color: #d63333;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #f0e0dc;
+        }
+
+        /* 卡片内信息项样式 */
+        .card-info {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .card-info label {
+            display: inline-block;
+            width: 70px;
+            color: #666;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .card-info .info-content {
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        /* 嘉宾列表样式 */
+        .guest-list {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #f0e0dc;
+        }
+
+        .guest-list label {
+            display: block;
+            color: #d63333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .guest-list .guests {
+            color: #444;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* 温馨提示样式 */
+        .tips {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-top: 20px;
+        }
+
+        .tips h3 {
+            color: #d63333;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips h3::before {
+            content: "🎇";
+            font-size: 1.5rem;
+        }
+
+        .tips ul {
+            padding-left: 20px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .tips li {
+            margin-bottom: 8px;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .festival-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .festival-card {
+                padding: 15px;
+            }
+            
+            .card-title {
+                font-size: 1.1rem;
+            }
+            
+            .countdown-item {
+                min-width: 70px;
+                padding: 5px 10px;
+            }
+            
+            .countdown-number {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .card-info label {
+                width: 60px;
+                font-size: 0.9rem;
+            }
+            
+            .card-info .info-content,
+            .guest-list .guests {
+                font-size: 0.9rem;
+            }
+            
+            .countdown {
+                gap: 8px;
+            }
+            
+            .countdown-item {
+                min-width: 60px;
+                padding: 5px 8px;
+            }
+            
+            .countdown-number {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 标题区域 -->
+        <div class="header">
+            <h1>2025-2026跨年夜全平台节目单 · 嘉宾阵容指南</h1>
+            <p>辞旧迎新，群星荟萃，一键锁定你的跨年狂欢！</p>
+            <!-- 倒计时区域 -->
+            <div class="countdown-wrapper">
+                <span class="countdown-title">距离跨年晚会开始还有：</span>
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="days">00</div>
+                        <div class="countdown-label">天</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">时</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">分</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">秒</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 核心列表 -->
+        <div class="festival-list">
+            <!-- 央视晚会 -->
+            <div class="festival-card">
+                <div class="card-title">中央广播电视总台 《启航2026》</div>
+                <div class="card-info">
+                    <label>时间：</label>
+                    <span class="info-content">12月31日20:00</span>
+                </div>
+                <div class="card-info">
+                    <label>地点：</label>
+                    <span class="info-content">主会场：山西吕梁新区体育中心<br>分会场：汾阳中汾酒城、临县碛口古镇等</span>
+                </div>
+                <div class="guest-list">
+                    <label>重磅嘉宾：</label>
+                    <div class="guests">王一博、周深、汪苏泷、许嵩、刘宇宁、吴克群、颜人中、海来阿木、陆柯燃、井胧、翟子路、何洛洛、周洁琼、宋轶、蔡程昱、袁娅维、梁洁、王玉雯、希林娜依·高、黄子弘凡等</div>
+                </div>
+            </div>
+
+            <!-- 湖南卫视晚会 -->
+            <div class="festival-card">
+                <div class="card-title">湖南卫视×芒果TV 《2025-2026跨年演唱会》</div>
+                <div class="card-info">
+                    <label>时间：</label>
+                    <span class="info-content">12月31日19:30</span>
+                </div>
+                <div class="card-info">
+                    <label>地点：</label>
+                    <span class="info-content">海口五源河体育场</span>
+                </div>
+                <div class="guest-list">
+                    <label>重磅嘉宾：</label>
+                    <div class="guests">安崎、陈楚生、陈伟霆、大张伟、戴佩妮、邓超、邓恩熙、窦靖童、郭静、胡海泉、华晨宇、黄景瑜、黄晓明、黄子韬、李晟、李斯丹妮、李雪琴、孟子义、倪萍、那英、戚薇、沈月、时代少年团、宋威龙、苏醒、谭松韵、檀健次、陶喆、王楚然、王鹤棣、王嘉尔、王心凌、吴克群、吴宣仪、徐佳莹、萧亚轩、杨迪、颜人中、张婧仪、张凌赫、章若楠、张予曦等</div>
+                </div>
+            </div>
+
+            <!-- 江苏卫视晚会 -->
+            <div class="festival-card">
+                <div class="card-title">江苏卫视 《更好2026跨年演唱会》</div>
+                <div class="card-info">
+                    <label>时间：</label>
+                    <span class="info-content">12月31日19:30</span>
+                </div>
+                <div class="card-info">
+                    <label>地点：</label>
+                    <span class="info-content">中国澳门银河综艺馆</span>
+                </div>
+                <div class="guest-list">
+                    <label>重磅嘉宾：</label>
+                    <div class="guests">ADD男团、希林娜依·高、郭冠廷、黄子弘凡、李佳薇、李宇春、刘维、刘宇宁、罗大佑、罗云熙、毛不易、欧阳娜娜、任嘉伦、单依纯、王俊凯、王玉雯、魏翔、薛之谦、张韶涵、张碧晨、周笔畅、周深等</div>
+                </div>
+            </div>
+
+            <!-- 浙江卫视晚会 -->
+            <div class="festival-card">
+                <div class="card-title">浙江卫视 《2025-2026跨年晚会》</div>
+                <div class="card-info">
+                    <label>时间：</label>
+                    <span class="info-content">12月31日19:30</span>
+                </div>
+                <div class="card-info">
+                    <label>地点：</label>
+                    <span class="info-content">浙江衢州市体育中心</span>
+                </div>
+                <div class="guest-list">
+                    <label>重磅嘉宾：</label>
+                    <div class="guests">阿云嘎、白鹿、白小白、锤娜丽莎、戴燕妮、范丞丞、关晓彤、哈妮克孜、韩庚、吉克隽逸、李晨、李昀锐、孟佳、沙溢、十个勤天、宋雨琦、唐国强、TF_ING、威神V、谢可寅、姚琛、袁娅维、张新成、张信哲、张艺凡、赵磊、郑恺、周传雄、周震南等</div>
+                </div>
+            </div>
+
+            <!-- 北京卫视晚会 -->
+            <div class="festival-card">
+                <div class="card-title">北京卫视 《踏上新征程——更好2026跨年之夜》</div>
+                <div class="card-info">
+                    <label>时间：</label>
+                    <span class="info-content">12月31日19:30</span>
+                </div>
+                <div class="card-info">
+                    <label>地点：</label>
+                    <span class="info-content">双主会场：大钟寺古钟博物馆、居庸关长城（串联北京城市地标）</span>
+                </div>
+                <div class="guest-list">
+                    <label>重磅嘉宾：</label>
+                    <div class="guests">王源、段奥娟、丁真珍珠、胡彦斌、李艺彤、郁可唯、喻言、张远、张艺兴、宁静、陈雨琪、隔壁老樊、杨坤、赵传、刘宇宁、符龙飞、翟子路、周深、潘玮柏、韩磊、尚雯婕等</div>
+                </div>
+            </div>
+
+            <!-- 东方卫视晚会 -->
+            <div class="festival-card">
+                <div class="card-title">东方卫视 《梦圆东方·2026跨年盛典》</div>
+                <div class="card-info">
+                    <label>时间：</label>
+                    <span class="info-content">12月31日19:30</span>
+                </div>
+                <div class="card-info">
+                    <label>地点：</label>
+                    <span class="info-content">上海梅赛德斯-奔驰文化中心</span>
+                </div>
+                <div class="guest-list">
+                    <label>重磅嘉宾：</label>
+                    <div class="guests">肖战、龚俊、黄渤、靳东、王安宇、张彬彬、阿丽娜·扎吉托娃、艾热、蔡程昱、蔡晓仪、陈都灵、陈卓璇、邓萃雯、GAI周延、筷子兄弟、郎朗、李克勤、林子祥、刘宪华、刘宇、刘雨昕、毛晓彤、任素汐、商天娥、谭耀文、万綺雯、叶蒨文、于适等</div>
+                </div>
+            </div>
+
+            <!-- B站晚会 -->
+            <div class="festival-card">
+                <div class="card-title">哔哩哔哩 《2025最美的夜跨年晚会》</div>
+                <div class="card-info">
+                    <label>时间：</label>
+                    <span class="info-content">12月31日19:30</span>
+                </div>
+                <div class="card-info">
+                    <label>地点：</label>
+                    <span class="info-content">苏州奥体中心</span>
+                </div>
+                <div class="guest-list">
+                    <label>重磅嘉宾：</label>
+                    <div class="guests">张韶涵、汪峰、胡彦斌、阿云嘎、鞠婧祎、罗家英、单依纯、刘谦、周深、ONEREPUBLIC（共和时代）、铃木爱理等</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 温馨提示 -->
+        <div class="tips">
+            <h3>温馨提示</h3>
+            <ul>
+                <li>播出平台：央视晚会覆盖CCTV-1/3/15及央视系客户端；卫视晚会同步对应卫视频道及专属APP（如芒果TV、Z视介）；B站晚会可通过哔哩哔哩APP观看。</li>
+                <li>嘉宾阵容以最终直播为准，部分平台设有实时互动、烟花秀等特色环节，陪你欢乐跨年！</li>
+                <li>页面适配手机、平板、电脑等多设备浏览，可收藏本页面方便跨年当天查看。</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // 倒计时核心逻辑
+        function updateCountdown() {
+            // 设置跨年晚会开始时间（12月31日19:30）
+            const targetDate = new Date('2025-12-31T19:30:00');
+            const now = new Date();
+            
+            // 计算时间差（毫秒）
+            const diff = targetDate - now;
+            
+            // 如果时间已过，显示晚会已开始
+            if (diff <= 0) {
+                document.getElementById('countdown').innerHTML = '<div class="countdown-over">跨年晚会已经开始啦！🎉</div>';
+                return;
+            }
+            
+            // 转换为天、时、分、秒
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            // 更新页面显示（补零确保两位数）
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // 初始化倒计时
+        updateCountdown();
+        // 每秒更新一次倒计时
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
